@@ -1,25 +1,82 @@
-# humanizer-skill
+# Humanizer
 
-> humanizer — humanizer
+A Clawdbot skill that removes signs of AI-generated writing from text, making it sound more natural and human.
 
-## 简介
+## Installation
 
-去除文本中的 AI 写作痕迹
+Install via ClawdHub:
 
-## 目录结构
+```bash
+clawdhub install humanizer
+```
+
+## Usage
+
+Ask your agent to humanize text:
 
 ```
-humanizer/
-├── SKILL.md
-├── references/  静态知识库
-├── assets/      素材与清单
-├── scripts/     脚本
-└── templates/   模板
+Please humanize this text: [your text]
+```
 
-## 版本与作者
+Or invoke directly when editing documents.
 
-- 版本：2.1.1
-- 作者：080115l
+## Overview
 
-## 免责说明
-本技能仅在支持 SKILL.md 标准的 Agent 平台导入；信息以官方当日公示为准。
+Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide, maintained by WikiProject AI Cleanup. This comprehensive guide comes from observations of thousands of instances of AI-generated text.
+
+### Key Insight
+
+> "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
+
+## 24 Patterns Detected
+
+### Content Patterns
+1. **Significance inflation** - "marking a pivotal moment..." → specific facts
+2. **Notability name-dropping** - listing sources without context
+3. **Superficial -ing analyses** - "symbolizing... reflecting..."
+4. **Promotional language** - "nestled within the breathtaking..."
+5. **Vague attributions** - "Experts believe..."
+6. **Formulaic challenges** - "Despite challenges... continues to thrive"
+
+### Language Patterns
+7. **AI vocabulary** - "Additionally... testament... landscape..."
+8. **Copula avoidance** - "serves as" instead of "is"
+9. **Negative parallelisms** - "It's not just X, it's Y"
+10. **Rule of three** - forcing ideas into groups of three
+11. **Synonym cycling** - excessive synonym substitution
+12. **False ranges** - "from X to Y" on non-meaningful scales
+
+### Style Patterns
+13. **Em dash overuse**
+14. **Boldface overuse**
+15. **Inline-header lists**
+16. **Title Case Headings**
+17. **Emoji decoration**
+18. **Curly quotation marks**
+
+### Communication Patterns
+19. **Chatbot artifacts** - "I hope this helps!"
+20. **Cutoff disclaimers** - "While details are limited..."
+21. **Sycophantic tone** - "Great question!"
+
+### Filler and Hedging
+22. **Filler phrases** - "In order to", "Due to the fact that"
+23. **Excessive hedging** - "could potentially possibly"
+24. **Generic conclusions** - "The future looks bright"
+
+## Full Example
+
+**Before (AI-sounding):**
+> The new software update serves as a testament to the company's commitment to innovation. Moreover, it provides a seamless, intuitive, and powerful user experience—ensuring that users can accomplish their goals efficiently.
+
+**After (Humanized):**
+> The software update adds batch processing, keyboard shortcuts, and offline mode. Early feedback from beta testers has been positive, with most reporting faster task completion.
+
+## References
+
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup)
+
+## License
+
+MIT
